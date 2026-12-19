@@ -1459,6 +1459,7 @@ ul { list-style: none; }
     place-items: center;
 }
 .lightbox-nav:hover { background: var(--gold); color: var(--green-900); }
+.lightbox-modal.no-lightbox-nav .lightbox-nav { display: none; }
 .lightbox-prev { left: max(18px, calc((100vw - 980px) / 2 - 68px)); }
 .lightbox-next { right: max(18px, calc((100vw - 980px) / 2 - 68px)); }
 .lightbox-content #lightboxImg.slide-from-left { animation: lightboxSlideLeft .24s ease both; }

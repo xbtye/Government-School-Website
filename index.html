@@ -1380,8 +1380,20 @@
             const img = element.querySelector('img');
             const modal = document.getElementById('activityLightbox');
             if (img && modal) {
-                currentLightboxIndex = lightboxImages.indexOf(img);
-                showLightboxImage(currentLightboxIndex);
+                const clickedImageIndex = lightboxImages.findIndex(galleryImg => galleryImg.src === img.src);
+                if (clickedImageIndex !== -1) {
+                    currentLightboxIndex = clickedImageIndex;
+                    modal.classList.remove('no-lightbox-nav');
+                    showLightboxImage(currentLightboxIndex);
+                } else {
+                    // For clickable images outside the activities marquee, show exactly what was clicked.
+                    currentLightboxIndex = -1;
+                    modal.classList.add('no-lightbox-nav');
+                    const modalImg = document.getElementById('lightboxImg');
+                    modalImg.classList.remove('slide-from-left', 'slide-from-right');
+                    modalImg.src = img.src;
+                    modalImg.alt = img.alt || 'School Activity';
+                }
 
 
                 modal.classList.add('active');
@@ -1394,6 +1406,7 @@
             const modal = document.getElementById('activityLightbox');
             if (modal) {
                 modal.classList.remove('active');
+                modal.classList.remove('no-lightbox-nav');
                 document.body.style.overflow = '';
             }
         }
