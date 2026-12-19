@@ -1355,16 +1355,33 @@
         });
 
         // Lightbox Functions for School Activities
+        const lightboxImages = Array.from(document.querySelectorAll('.activity-card img'));
+        let currentLightboxIndex = 0;
+
+        function showLightboxImage(index) {
+            if (!lightboxImages.length) return;
+            currentLightboxIndex = (index + lightboxImages.length) % lightboxImages.length;
+            const img = lightboxImages[currentLightboxIndex];
+            const modalImg = document.getElementById('lightboxImg');
+            modalImg.classList.remove('slide-from-left', 'slide-from-right');
+            modalImg.src = img.src;
+            modalImg.alt = img.alt || 'School Activity';
+        }
+
+        function moveLightboxImage(direction) {
+            const modalImg = document.getElementById('lightboxImg');
+            modalImg.classList.remove('slide-from-left', 'slide-from-right');
+            void modalImg.offsetWidth;
+            modalImg.classList.add(direction > 0 ? 'slide-from-right' : 'slide-from-left');
+            showLightboxImage(currentLightboxIndex + direction);
+        }
+
         function openLightbox(element) {
             const img = element.querySelector('img');
             const modal = document.getElementById('activityLightbox');
-            const modalImg = document.getElementById('lightboxImg');
-
-
-
-            if (img && modal && modalImg) {
-                modalImg.src = img.src;
-                modalImg.alt = img.alt || 'School Activity';
+            if (img && modal) {
+                currentLightboxIndex = lightboxImages.indexOf(img);
+                showLightboxImage(currentLightboxIndex);
 
 
                 modal.classList.add('active');
@@ -1382,6 +1399,10 @@
         }
 
         document.addEventListener('keydown', function (e) {
+            if (document.getElementById('activityLightbox')?.classList.contains('active')) {
+                if (e.key === 'ArrowLeft') moveLightboxImage(-1);
+                if (e.key === 'ArrowRight') moveLightboxImage(1);
+            }
             if (e.key === 'Escape') {
                 closeLightbox();
                 closeDeskModal();
@@ -1517,6 +1538,8 @@
             <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close Lightbox">&times;</button>
             <img src="" alt="School Activity" id="lightboxImg">
         </div>
+        <button class="lightbox-nav lightbox-prev" onclick="event.stopPropagation(); moveLightboxImage(-1)" aria-label="Previous photo">&#8592;</button>
+        <button class="lightbox-nav lightbox-next" onclick="event.stopPropagation(); moveLightboxImage(1)" aria-label="Next photo">&#8594;</button>
     </div>
 
     <!-- Desk Message Full Letter Modal -->
